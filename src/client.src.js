@@ -156,9 +156,31 @@ window.__ModuleLoader__ && window.__ModuleLoader__.load({
 .mdc-bubble:hover { background: #1e40af; }
 
 .mdc-themes {
-  display: flex; flex-wrap: wrap; gap: 6px;
-  padding: 8px 12px 9px; border-bottom: 1px solid var(--dsw-alias-border, #e6eaf0);
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 10px 12px 11px; border-bottom: 1px solid var(--dsw-alias-border, #e6eaf0);
 }
+.mdc-theme-group { display: flex; flex-direction: column; gap: 6px; }
+.mdc-theme-group-title {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em;
+  color: #94a3b8; text-transform: uppercase;
+}
+.mdc-theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mdc-theme-card {
+  display: flex; flex-direction: column; gap: 3px; align-items: flex-start;
+  padding: 8px 9px; border-radius: 9px; cursor: pointer; text-align: left;
+  border: 1px solid var(--dsw-alias-border, #e2e8f2); background: #fff;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.mdc-theme-card:hover { border-color: #c7d2fe; }
+.mdc-theme-card.is-active { border-color: #1d4ed8; box-shadow: 0 0 0 1px #1d4ed8 inset; }
+.mdc-theme-card-name { font-size: 11.5px; font-weight: 650; color: #1f2937; line-height: 1.25; }
+.mdc-theme-card-desc { font-size: 10px; color: #94a3b8; line-height: 1.35; }
+.mdc-swattches { display: flex; gap: 3px; margin-top: 1px; }
+.mdc-swatch {
+  width: 12px; height: 12px; border-radius: 3px;
+  border: 1px solid rgb(15 23 42 / 10%);
+}
+.mdc-theme-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .mdc-theme-chip {
   border: 1px solid var(--dsw-alias-border, #e6eaf0); border-radius: 999px;
   padding: 3px 10px; background: #fff; color: #475569;
@@ -969,6 +991,12 @@ body [class*="_editorMd"] ::selection { background: #d6e4ff; }
         }, '+ 批注')
         : null
 
+      const typoOptions = [{
+        id: SYSTEM_THEME, name: '系统自带', desc: '内置排版 · 不套用主题',
+        swatch: ['#ffffff', '#e6eaf0', '#3b6ef6'],
+      }].concat(THEMES.filter((option) => option.group === 'typo'))
+      const paletteOptions = THEMES.filter((option) => option.group === 'palette')
+
       const docBody = MarkdownText !== null
         ? h(MarkdownBoundary, { fallback: source },
           h(MarkdownText, { text: source, labels: MARKDOWN_LABELS, streaming: false }))
@@ -993,13 +1021,36 @@ body [class*="_editorMd"] ::selection { background: #d6e4ff; }
             h('span', { className: 'mdc-count' }, state.comments.length + ' 条' + (openComments.length ? ' · ' + openComments.length + ' 待发' : '')),
             h('button', { className: 'mdc-icon-btn', onClick: () => { setPanelOpen(false); }, title: '收起' }, '✕')),
           h('div', { className: 'mdc-themes' },
-            [{ id: SYSTEM_THEME, name: '系统自带' }].concat(THEMES).map((option) =>
-              h('button', {
-                key: option.id,
-                className: 'mdc-theme-chip' + (theme === option.id ? ' is-active' : ''),
-                title: option.id === SYSTEM_THEME ? '保留内置排版' : option.id,
-                onClick: () => setTheme(option.id),
-              }, option.name))),
+            h('div', { className: 'mdc-theme-group' },
+              h('div', { className: 'mdc-theme-group-title' }, '排版主题'),
+              h('div', { className: 'mdc-theme-grid' },
+                typoOptions.map((option) => h('button', {
+                  key: option.id,
+                  className: 'mdc-theme-card' + (theme === option.id ? ' is-active' : ''),
+                  title: option.id,
+                  onClick: () => setTheme(option.id),
+                },
+                  h('span', { className: 'mdc-theme-card-name' }, option.name),
+                  h('span', { className: 'mdc-theme-card-desc' }, option.desc || ''),
+                  option.swatch && option.swatch.length
+                    ? h('span', { className: 'mdc-swattches' },
+                      option.swatch.map((color, index) => h('i', {
+                        key: index,
+                        className: 'mdc-swatch',
+                        style: { background: color },
+                      })))
+                    : null)))),
+            paletteOptions.length
+              ? h('div', { className: 'mdc-theme-group' },
+                h('div', { className: 'mdc-theme-group-title' }, '配色主题 · 只换颜色'),
+                h('div', { className: 'mdc-theme-row' },
+                  paletteOptions.map((option) => h('button', {
+                    key: option.id,
+                    className: 'mdc-theme-chip' + (theme === option.id ? ' is-active' : ''),
+                    title: option.id,
+                    onClick: () => setTheme(option.id),
+                  }, option.name))))
+              : null),
           h('div', { className: 'mdc-list' },
             state.comments.length === 0
               ? h('div', { className: 'mdc-empty' }, '在左侧正文里选中一段文字，点「+ 批注」写意见。')

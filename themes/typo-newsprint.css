@@ -1,0 +1,232 @@
+/* Typography theme: newspaper / print.
+   Original work for dsh-sidebar-md-comments; the visual language imitates a
+   printed broadsheet (serif text, justified narrow column, centred headlines,
+   three-line tables). No third-party CSS is copied. */
+
+.mdc-scroll:has(> .mdc-inner > .mdc-doc[data-mdc-theme="typo-newsprint"]) > .mdc-inner {
+  max-width: 660px;
+  padding: 34px 30px 90px;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"],
+.mdc-doc[data-mdc-theme="typo-newsprint"] :is([class*="markdown"], [class*="_markdown_"]) {
+  --tn-ink: #1c1a17;
+  --tn-soft: #6b6357;
+  --tn-rule: #1c1a17;
+  --tn-rule-soft: #d9d2c3;
+  --tn-paper: #fbf8f1;
+  --tn-link: #8a3b1f;
+  --tn-serif: Georgia, Cambria, "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  --tn-mono: "Courier New", "SimSun", ui-monospace, monospace;
+  color: var(--tn-ink);
+  font-family: var(--tn-serif);
+  font-size: 17px;
+  line-height: 1.88;
+  letter-spacing: 0.004em;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] h1,
+.mdc-doc[data-mdc-theme="typo-newsprint"] h2,
+.mdc-doc[data-mdc-theme="typo-newsprint"] h3,
+.mdc-doc[data-mdc-theme="typo-newsprint"] h4,
+.mdc-doc[data-mdc-theme="typo-newsprint"] h5,
+.mdc-doc[data-mdc-theme="typo-newsprint"] h6 {
+  font-family: var(--tn-serif);
+  color: var(--tn-ink);
+  letter-spacing: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] h1 {
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1.24;
+  text-align: center;
+  margin: 0 0 26px;
+  padding: 18px 0;
+  border-top: 3px double var(--tn-rule);
+  border-bottom: 3px double var(--tn-rule);
+  letter-spacing: 0.01em;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  margin: 34px 0 16px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--tn-rule-soft);
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 26px 0 10px;
+  text-align: left;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] h4 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 22px 0 8px;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] h5,
+.mdc-doc[data-mdc-theme="typo-newsprint"] h6 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--tn-soft);
+  margin: 20px 0 6px;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] p {
+  margin: 0 0 14px;
+  text-align: justify;
+  text-indent: 2em;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] li > p {
+  text-indent: 0;
+  text-align: left;
+  margin: 5px 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] strong {
+  font-weight: 700;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] em {
+  font-style: italic;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] a {
+  color: var(--tn-link);
+  text-decoration: none;
+  border-bottom: 1px solid var(--tn-link);
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] a:hover {
+  background: #f0e5d8;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] ul,
+.mdc-doc[data-mdc-theme="typo-newsprint"] ol {
+  margin: 14px 0;
+  padding-left: 1.8em;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] li {
+  margin: 6px 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] li::marker {
+  color: var(--tn-soft);
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] code {
+  font-family: var(--tn-mono);
+  font-size: 13.5px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: #f2ede2;
+  border: 1px solid #e4dccb;
+  color: #4a3a28;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] pre {
+  font-family: var(--tn-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 15px 17px;
+  margin: 18px 0;
+  border-radius: 2px;
+  background: var(--tn-paper);
+  color: #33291d;
+  border: 1px solid #e4dccb;
+  overflow-x: auto;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  border-radius: 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] blockquote {
+  margin: 20px 0;
+  padding: 6px 0 6px 18px;
+  border-left: 3px solid var(--tn-rule-soft);
+  border-radius: 0;
+  background: transparent;
+  color: #4a4235;
+  font-style: italic;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] blockquote p {
+  margin: 5px 0;
+  text-indent: 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] table {
+  display: table;
+  width: 100%;
+  margin: 20px 0;
+  font-size: 14.5px;
+  border: 0;
+  border-collapse: collapse;
+  border-radius: 0;
+  border-spacing: 0;
+  overflow: visible;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] thead th {
+  background: transparent;
+  font-weight: 700;
+  color: var(--tn-ink);
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  border-top: 2px solid var(--tn-rule);
+  border-bottom: 1px solid var(--tn-rule);
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] tbody td {
+  padding: 7px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--tn-rule-soft);
+  vertical-align: top;
+  background: transparent;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] tbody tr:last-child td {
+  border-bottom: 2px solid var(--tn-rule);
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] tbody tr:nth-child(even) td {
+  background: transparent;
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] hr {
+  width: 38%;
+  height: 1px;
+  margin: 32px auto;
+  border: 0;
+  background: var(--tn-rule);
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] img {
+  max-width: 100%;
+  border-radius: 0;
+  border: 1px solid var(--tn-rule-soft);
+  margin: 14px 0;
+  filter: grayscale(0.15);
+}
+
+.mdc-doc[data-mdc-theme="typo-newsprint"] ::selection {
+  background: #efe0c9;
+}

@@ -1,0 +1,210 @@
+/* Typography theme: Vue press-flavoured documentation.
+   Original work for dsh-sidebar-md-comments; the visual language follows
+   Vue's documentation site (green accents, generous leading, dark code
+   blocks). No third-party CSS is copied. */
+
+.mdc-scroll:has(> .mdc-inner > .mdc-doc[data-mdc-theme="typo-vue"]) > .mdc-inner {
+  max-width: 760px;
+  padding: 28px 30px 80px;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"],
+.mdc-doc[data-mdc-theme="typo-vue"] :is([class*="markdown"], [class*="_markdown_"]) {
+  --tv-green: #42b983;
+  --tv-green-deep: #2c8558;
+  --tv-ink: #2c3e50;
+  --tv-soft: #5c6b7a;
+  --tv-line: #eaecef;
+  --tv-link: #3eaf7c;
+  --tv-code: #282c34;
+  --tv-mono: "Inter", "Segoe UI", ui-monospace, "Cascadia Code", "Consolas", monospace;
+  color: var(--tv-ink);
+  font-family: "Inter", -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: 0.002em;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] h1,
+.mdc-doc[data-mdc-theme="typo-vue"] h2,
+.mdc-doc[data-mdc-theme="typo-vue"] h3,
+.mdc-doc[data-mdc-theme="typo-vue"] h4,
+.mdc-doc[data-mdc-theme="typo-vue"] h5,
+.mdc-doc[data-mdc-theme="typo-vue"] h6 {
+  font-family: inherit;
+  color: var(--tv-ink);
+  letter-spacing: 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] h1 {
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.22;
+  margin: 2px 0 20px;
+  padding: 0 0 0 0;
+  border: 0;
+  letter-spacing: -0.02em;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] h2 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 32px 0 14px;
+  padding: 2px 0 2px 12px;
+  border-left: 4px solid var(--tv-green);
+  border-bottom: 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] h3 {
+  font-size: 17.5px;
+  font-weight: 650;
+  margin: 26px 0 10px;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] h4 {
+  font-size: 16px;
+  font-weight: 650;
+  margin: 20px 0 8px;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] h5,
+.mdc-doc[data-mdc-theme="typo-vue"] h6 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tv-soft);
+  margin: 18px 0 6px;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] p {
+  margin: 13px 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] strong {
+  font-weight: 650;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] a {
+  color: var(--tv-link);
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] a:hover {
+  color: var(--tv-green-deep);
+  text-decoration: underline;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] ul,
+.mdc-doc[data-mdc-theme="typo-vue"] ol {
+  margin: 13px 0;
+  padding-left: 1.6em;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] li {
+  margin: 6px 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] li::marker {
+  color: var(--tv-green);
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] code {
+  font-family: var(--tv-mono);
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f3f5f7;
+  border: 0;
+  color: #476582;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] pre {
+  font-family: var(--tv-mono);
+  font-size: 12.8px;
+  line-height: 1.7;
+  padding: 16px 18px;
+  margin: 18px 0;
+  border-radius: 6px;
+  background: var(--tv-code);
+  color: #d5dae4;
+  border: 0;
+  overflow-x: auto;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  border-radius: 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] blockquote {
+  margin: 18px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--tv-green);
+  border-radius: 0;
+  background: #f6fbf8;
+  color: #4a5a68;
+  font-size: 15px;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] blockquote p {
+  margin: 4px 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] table {
+  display: table;
+  width: 100%;
+  margin: 18px 0;
+  font-size: 14px;
+  border-collapse: collapse;
+  border: 1px solid var(--tv-line);
+  border-radius: 0;
+  border-spacing: 0;
+  overflow: visible;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] thead th {
+  background: #f6fbf8;
+  font-weight: 650;
+  color: var(--tv-ink);
+  text-align: left;
+  padding: 8px 13px;
+  border: 1px solid var(--tv-line);
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] tbody td {
+  padding: 8px 13px;
+  border: 1px solid var(--tv-line);
+  vertical-align: top;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] tbody tr:last-child td {
+  border-bottom: 1px solid var(--tv-line);
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] hr {
+  height: 0;
+  margin: 26px 0;
+  border: 0;
+  border-top: 1px solid var(--tv-line);
+  background: none;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--tv-line);
+  margin: 12px 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-vue"] ::selection {
+  background: #d3f0e2;
+}

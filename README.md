@@ -88,20 +88,43 @@ dsh plugin --profile desktop remove dsh-sidebar-md-style
 
 ## 主题
 
-0.3.0 起，预览支持 5 种主题：`系统自带`（默认，即上面的排版）、`草莓猛男粉`、`钛影`、`高清晰`、`松烟墨黛`。
+0.4.0 起主题分两类，在批注面板顶部切换；选择记在 `localStorage`（`mdc:theme`），刷新与重启后保持。
 
-切换方式：打开批注面板，点顶部主题条即可；选择记在 `localStorage`（`mdc:theme`），刷新与重启后保持。
+### 排版主题（整套样式，像 Typora 换皮肤）
+
+字体族、字号、行距、版心宽度、标题装饰、表格形态、代码块、引用样式**全部**随主题变化，不是只换颜色。
+
+| 主题 | 风格 | 特征 |
+| --- | --- | --- |
+| 系统自带 | 内置排版 | 无衬线、蓝线标题、圆角表格 |
+| GitHub | 工程文档 | 无衬线、细线表格、浅灰代码块、820px 版心 |
+| Vue 文档 | 中文技术文档 | 绿色强调、宽松行距、深色代码块、760px |
+| 报纸 | 长文打印感 | 衬线正文、居中标题上下双线、三线表、660px |
+| 夜间 | 暗色阅读 | 深色画布、薄荷标题、等宽正文、800px |
+
+![GitHub](docs/09-typo-github.png)
+
+![Vue 文档](docs/10-typo-vue.png)
+
+![报纸](docs/11-typo-newsprint.png)
+
+![夜间](docs/12-typo-night.png)
+
+### 配色主题（只换颜色，排版沿用内置骨架）
+
+`草莓猛男粉`、`钛影`、`高清晰`、`松烟墨黛` 四套移植自 [dsh-markdown-xyy](https://github.com/mengnanxyyyy/dsh-markdown-xyy) 2.2.1（MIT），只改颜色变量。
 
 ![草莓猛男粉](docs/06-theme-strawberry.png)
 
 ![松烟墨黛](docs/07-theme-pine.png)
 
-![代码块在主题下的样子](docs/08-theme-codeblock.png)
+### 加自己的主题
 
-四套主题移植自 [dsh-markdown-xyy](https://github.com/mengnanxyyyy/dsh-markdown-xyy) 2.2.1（MIT），只把选择器从对话区 `[class*="_markdown_"]` 改写到预览容器 `:is(.mdc-doc, body [class*="_editorMd"])`，配色与排版规则未改。主题同样只作用于预览容器，不影响对话区与其它页面。
+排版主题：把 CSS 放进 `themes/`，根选择器用 `.mdc-doc[data-mdc-theme="你的id"]`，在 `tools/build.mjs` 的 `THEMES` 里登记 `{ file, id, name, group: 'typo', desc, swatch, transform: false }`，跑 `npm run build`。
 
-想加自己的主题：把 CSS 放进 `themes/`，在 `tools/build.mjs` 的映射里登记 `{ file, id, name }`，执行 `npm run build`。
+配色主题：放 xyy 格式的 CSS（`:root` + `body` 两段），`group: 'palette'` 且不写 `transform`，构建时自动改写作用域。
 
+主题只作用于侧栏预览容器，不影响左侧对话区与其它页面。
 ## 实现要点
 
 | 关注点 | 做法 |

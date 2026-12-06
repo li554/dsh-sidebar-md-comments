@@ -1,0 +1,219 @@
+/* Typography theme: GitHub-flavoured Markdown.
+   Original work for dsh-sidebar-md-comments; the visual language follows
+   GitHub's rendered Markdown (tight headings, hairline table borders, light
+   code surface). No third-party CSS is copied. */
+
+.mdc-scroll:has(> .mdc-inner > .mdc-doc[data-mdc-theme="typo-github"]) > .mdc-inner {
+  max-width: 820px;
+  padding: 26px 28px 80px;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"],
+.mdc-doc[data-mdc-theme="typo-github"] :is([class*="markdown"], [class*="_markdown_"]) {
+  --tg-ink: #1f2328;
+  --tg-soft: #59636e;
+  --tg-line: #d1d9e0;
+  --tg-line-soft: #e7ebef;
+  --tg-link: #0969da;
+  --tg-surface: #f6f8fa;
+  --tg-mono: ui-monospace, "Cascadia Code", "Consolas", "Microsoft YaHei", monospace;
+  color: var(--tg-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] h1,
+.mdc-doc[data-mdc-theme="typo-github"] h2,
+.mdc-doc[data-mdc-theme="typo-github"] h3,
+.mdc-doc[data-mdc-theme="typo-github"] h4,
+.mdc-doc[data-mdc-theme="typo-github"] h5,
+.mdc-doc[data-mdc-theme="typo-github"] h6 {
+  font-family: inherit;
+  color: var(--tg-ink);
+  letter-spacing: -0.01em;
+  padding-left: 0;
+  border-left: 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] h1 {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 4px 0 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--tg-line);
+  letter-spacing: -0.025em;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] h2 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 30px 0 14px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--tg-line-soft);
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] h3 {
+  font-size: 18.5px;
+  font-weight: 600;
+  margin: 24px 0 10px;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] h4 {
+  font-size: 15.5px;
+  font-weight: 600;
+  margin: 20px 0 8px;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] h5,
+.mdc-doc[data-mdc-theme="typo-github"] h6 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tg-soft);
+  margin: 18px 0 6px;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] p {
+  margin: 11px 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] strong {
+  font-weight: 600;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] em {
+  font-style: italic;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] a {
+  color: var(--tg-link);
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] a:hover {
+  text-decoration: underline;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] ul,
+.mdc-doc[data-mdc-theme="typo-github"] ol {
+  margin: 11px 0;
+  padding-left: 2em;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] li {
+  margin: 4px 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] li::marker {
+  color: var(--tg-soft);
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] li > p {
+  margin: 4px 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] code {
+  font-family: var(--tg-mono);
+  font-size: 12.8px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--tg-surface);
+  border: 1px solid var(--tg-line-soft);
+  color: #1f2328;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] pre {
+  font-family: var(--tg-mono);
+  font-size: 12.7px;
+  line-height: 1.62;
+  padding: 14px 16px;
+  margin: 15px 0;
+  border-radius: 8px;
+  background: var(--tg-surface);
+  color: #1f2328;
+  border: 1px solid var(--tg-line-soft);
+  overflow-x: auto;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  border-radius: 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] blockquote {
+  margin: 15px 0;
+  padding: 2px 15px;
+  border-left: 3px solid var(--tg-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tg-soft);
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] blockquote p {
+  margin: 5px 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] table {
+  display: table;
+  width: 100%;
+  margin: 16px 0;
+  font-size: 13.8px;
+  border-collapse: collapse;
+  border: 1px solid var(--tg-line);
+  border-radius: 0;
+  border-spacing: 0;
+  overflow: visible;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] thead th {
+  background: var(--tg-surface);
+  font-weight: 600;
+  color: var(--tg-ink);
+  text-align: left;
+  padding: 7px 13px;
+  border: 1px solid var(--tg-line);
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] tbody td {
+  padding: 7px 13px;
+  border: 1px solid var(--tg-line);
+  vertical-align: top;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] tbody tr:last-child td {
+  border-bottom: 1px solid var(--tg-line);
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] tbody tr:nth-child(even) td {
+  background: var(--tg-surface);
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] hr {
+  height: 1px;
+  margin: 24px 0;
+  border: 0;
+  background: var(--tg-line);
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] img {
+  max-width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--tg-line-soft);
+  margin: 12px 0;
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] del {
+  color: var(--tg-soft);
+}
+
+.mdc-doc[data-mdc-theme="typo-github"] ::selection {
+  background: #b6d7ff;
+}
