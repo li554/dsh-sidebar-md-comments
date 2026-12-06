@@ -86,6 +86,22 @@ dsh plugin --profile desktop add file:./.local-plugins/dsh-sidebar-md-comments
 dsh plugin --profile desktop remove dsh-sidebar-md-style
 ```
 
+## 主题
+
+0.3.0 起，预览支持 5 种主题：`系统自带`（默认，即上面的排版）、`草莓猛男粉`、`钛影`、`高清晰`、`松烟墨黛`。
+
+切换方式：打开批注面板，点顶部主题条即可；选择记在 `localStorage`（`mdc:theme`），刷新与重启后保持。
+
+![草莓猛男粉](docs/06-theme-strawberry.png)
+
+![松烟墨黛](docs/07-theme-pine.png)
+
+![代码块在主题下的样子](docs/08-theme-codeblock.png)
+
+四套主题移植自 [dsh-markdown-xyy](https://github.com/mengnanxyyyy/dsh-markdown-xyy) 2.2.1（MIT），只把选择器从对话区 `[class*="_markdown_"]` 改写到预览容器 `:is(.mdc-doc, body [class*="_editorMd"])`，配色与排版规则未改。主题同样只作用于预览容器，不影响对话区与其它页面。
+
+想加自己的主题：把 CSS 放进 `themes/`，在 `tools/build.mjs` 的映射里登记 `{ file, id, name }`，执行 `npm run build`。
+
 ## 实现要点
 
 | 关注点 | 做法 |
@@ -119,19 +135,23 @@ dsh plugin --profile desktop remove dsh-sidebar-md-comments
 ```bash
 git clone https://github.com/li554/dsh-sidebar-md-comments
 cd dsh-sidebar-md-comments
+node tools/build.mjs     # 由 src/ + themes/ 生成 client.js
 node --check client.js
 ```
 
-本地联调：把整个目录拷到 `%USERPROFILE%\.dsh\profiles\<profile>\.local-plugins\dsh-sidebar-md-comments`，然后在 profile 目录执行 `dsh plugin --profile <profile> add file:./.local-plugins/dsh-sidebar-md-comments`，重启实例即可。改 `client.js` 后重启生效（没有热更新）。
+本地联调：把整个目录拷到 `%USERPROFILE%\.dsh\profiles\<profile>\.local-plugins\dsh-sidebar-md-comments`，然后在 profile 目录执行 `dsh plugin --profile <profile> add file:./.local-plugins/dsh-sidebar-md-comments`，重启实例即可。改 `client.js` 后重启生效（没有热更新）；改 `src/client.src.js` 或 `themes/` 后先跑 `node tools/build.mjs`。
 
 结构：
 
 ```
-client.js         ≈900 行客户端插件（注册 viewer、渲染、锚定、高亮、面板、发送）
-index.js          host 侧空实现，只声明 name/inject/apply
-cordis.patch.yml  bundle patch：把插件 insert 进 profile
-package.json      dsh.bundle.patch + dsh.client 声明
-docs/             README 用的截图
+client.js          构建产物：≈130 KB 客户端插件（注册 viewer、渲染、锚定、高亮、面板、发送、主题）
+src/client.src.js  可读源码（含 /*@THEMES@*/ 主题占位）
+themes/            四套移植主题 CSS + PROVENANCE.md
+tools/build.mjs    注释剥离、选择器改写、主题常量生成
+index.js           host 侧空实现，只声明 name/inject/apply
+cordis.patch.yml   bundle patch：把插件 insert 进 profile
+package.json       dsh.bundle.patch + dsh.client 声明
+docs/              README 用的截图
 ```
 
 ## License

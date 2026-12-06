@@ -1,6 +1,6 @@
 {
   "name": "dsh-sidebar-md-comments",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Annotate Markdown files inside the dsh-better-sidebar preview: select text, leave a numbered comment, send every note to the agent as one message.",
   "type": "module",
   "license": "MIT",
@@ -36,6 +36,9 @@
   ],
   "engines": {
     "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs"
   },
   "dsh": {
     "bundle": {
