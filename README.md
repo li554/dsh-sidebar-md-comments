@@ -88,9 +88,7 @@ dsh plugin --profile desktop remove dsh-sidebar-md-style
 
 ## 主题
 
-0.4.0 起主题分两类，在批注面板顶部切换；选择记在 `localStorage`（`mdc:theme`），刷新与重启后保持。
-
-### 排版主题（整套样式，像 Typora 换皮肤）
+0.5.0 起只保留「排版主题」，每套主题自带浅色与深色两套配色，**跟随系统/宿主的深浅色自动切换**，不必手动挑颜色。选择记在 `localStorage`（`mdc:theme`），刷新与重启后保持。
 
 字体族、字号、行距、版心宽度、标题装饰、表格形态、代码块、引用样式**全部**随主题变化，不是只换颜色。
 
@@ -100,29 +98,18 @@ dsh plugin --profile desktop remove dsh-sidebar-md-style
 | GitHub | 工程文档 | 无衬线、细线表格、浅灰代码块、820px 版心 |
 | Vue 文档 | 中文技术文档 | 绿色强调、宽松行距、深色代码块、760px |
 | 报纸 | 长文打印感 | 衬线正文、居中标题上下双线、三线表、660px |
-| 夜间 | 暗色阅读 | 深色画布、薄荷标题、等宽正文、800px |
 
-![GitHub](docs/09-typo-github.png)
+深色模式下三套主题自动换成各自的暗色：GitHub → GitHub Dark 配色、Vue → 深灰蓝底、报纸 → 「夜版」深棕纸。浅色 / 深色实拍对照（同一页、同一滚动位置）：
 
-![Vue 文档](docs/10-typo-vue.png)
-
-![报纸](docs/11-typo-newsprint.png)
-
-![夜间](docs/12-typo-night.png)
-
-### 配色主题（只换颜色，排版沿用内置骨架）
-
-`草莓猛男粉`、`钛影`、`高清晰`、`松烟墨黛` 四套移植自 [dsh-markdown-xyy](https://github.com/mengnanxyyyy/dsh-markdown-xyy) 2.2.1（MIT），只改颜色变量。
-
-![草莓猛男粉](docs/06-theme-strawberry.png)
-
-![松烟墨黛](docs/07-theme-pine.png)
+| 浅色 | 深色 |
+| --- | --- |
+| ![GitHub 浅色](docs/13-github-light.png) | ![GitHub 深色](docs/14-github-dark.png) |
+| ![Vue 浅色](docs/15-vue-light.png) | ![Vue 深色](docs/16-vue-dark.png) |
+| ![报纸浅色](docs/17-newsprint-light.png) | ![报纸深色](docs/18-newsprint-dark.png) |
 
 ### 加自己的主题
 
-排版主题：把 CSS 放进 `themes/`，根选择器用 `.mdc-doc[data-mdc-theme="你的id"]`，在 `tools/build.mjs` 的 `THEMES` 里登记 `{ file, id, name, group: 'typo', desc, swatch, transform: false }`，跑 `npm run build`。
-
-配色主题：放 xyy 格式的 CSS（`:root` + `body` 两段），`group: 'palette'` 且不写 `transform`，构建时自动改写作用域。
+把 CSS 放进 `themes/`，根选择器用 `.mdc-doc[data-mdc-theme="你的id"]`，深色变体写在 `body[data-ds-dark-theme] .mdc-doc[data-mdc-theme="你的id"]` 下（构建会校验必须包含该块），在 `tools/build.mjs` 的 `THEMES` 里登记 `{ file, id, name, desc, swatch, transform: false }`，跑 `npm run build`。
 
 主题只作用于侧栏预览容器，不影响左侧对话区与其它页面。
 ## 实现要点
@@ -167,9 +154,9 @@ node --check client.js
 结构：
 
 ```
-client.js          构建产物：≈130 KB 客户端插件（注册 viewer、渲染、锚定、高亮、面板、发送、主题）
+client.js          构建产物：≈62 KB 客户端插件（注册 viewer、渲染、锚定、高亮、面板、发送、主题）
 src/client.src.js  可读源码（含 /*@THEMES@*/ 主题占位）
-themes/            四套移植主题 CSS + PROVENANCE.md
+themes/            三套排版主题 CSS（各含浅/深两套配色）
 tools/build.mjs    注释剥离、选择器改写、主题常量生成
 index.js           host 侧空实现，只声明 name/inject/apply
 cordis.patch.yml   bundle patch：把插件 insert 进 profile

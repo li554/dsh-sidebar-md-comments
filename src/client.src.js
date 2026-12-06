@@ -175,7 +175,7 @@ window.__ModuleLoader__ && window.__ModuleLoader__.load({
 .mdc-theme-card.is-active { border-color: #1d4ed8; box-shadow: 0 0 0 1px #1d4ed8 inset; }
 .mdc-theme-card-name { font-size: 11.5px; font-weight: 650; color: #1f2937; line-height: 1.25; }
 .mdc-theme-card-desc { font-size: 10px; color: #94a3b8; line-height: 1.35; }
-.mdc-swattches { display: flex; gap: 3px; margin-top: 1px; }
+.mdc-subswatches { display: flex; gap: 3px; margin-top: 1px; }
 .mdc-swatch {
   width: 12px; height: 12px; border-radius: 3px;
   border: 1px solid rgb(15 23 42 / 10%);
@@ -991,11 +991,12 @@ body [class*="_editorMd"] ::selection { background: #d6e4ff; }
         }, '+ 批注')
         : null
 
-      const typoOptions = [{
-        id: SYSTEM_THEME, name: '系统自带', desc: '内置排版 · 不套用主题',
-        swatch: ['#ffffff', '#e6eaf0', '#3b6ef6'],
-      }].concat(THEMES.filter((option) => option.group === 'typo'))
-      const paletteOptions = THEMES.filter((option) => option.group === 'palette')
+      // Every option carries both palettes: the dark half is switched on by the
+      // host's body[data-ds-dark-theme] flag, not by a separate selector.
+      const themeOptions = [{
+        id: SYSTEM_THEME, name: '系统自带', desc: '内置排版 · 自动跟随深浅色',
+        swatch: ['#ffffff', '#1e2128', '#3b6ef6'],
+      }].concat(THEMES)
 
       const docBody = MarkdownText !== null
         ? h(MarkdownBoundary, { fallback: source },
@@ -1022,9 +1023,9 @@ body [class*="_editorMd"] ::selection { background: #d6e4ff; }
             h('button', { className: 'mdc-icon-btn', onClick: () => { setPanelOpen(false); }, title: '收起' }, '✕')),
           h('div', { className: 'mdc-themes' },
             h('div', { className: 'mdc-theme-group' },
-              h('div', { className: 'mdc-theme-group-title' }, '排版主题'),
+              h('div', { className: 'mdc-theme-group-title' }, '排版主题 · 自动跟随深浅色'),
               h('div', { className: 'mdc-theme-grid' },
-                typoOptions.map((option) => h('button', {
+                themeOptions.map((option) => h('button', {
                   key: option.id,
                   className: 'mdc-theme-card' + (theme === option.id ? ' is-active' : ''),
                   title: option.id,
@@ -1033,24 +1034,13 @@ body [class*="_editorMd"] ::selection { background: #d6e4ff; }
                   h('span', { className: 'mdc-theme-card-name' }, option.name),
                   h('span', { className: 'mdc-theme-card-desc' }, option.desc || ''),
                   option.swatch && option.swatch.length
-                    ? h('span', { className: 'mdc-swattches' },
+                    ? h('span', { className: 'mdc-subswatches' },
                       option.swatch.map((color, index) => h('i', {
                         key: index,
                         className: 'mdc-swatch',
                         style: { background: color },
                       })))
-                    : null)))),
-            paletteOptions.length
-              ? h('div', { className: 'mdc-theme-group' },
-                h('div', { className: 'mdc-theme-group-title' }, '配色主题 · 只换颜色'),
-                h('div', { className: 'mdc-theme-row' },
-                  paletteOptions.map((option) => h('button', {
-                    key: option.id,
-                    className: 'mdc-theme-chip' + (theme === option.id ? ' is-active' : ''),
-                    title: option.id,
-                    onClick: () => setTheme(option.id),
-                  }, option.name))))
-              : null),
+                    : null))))),
           h('div', { className: 'mdc-list' },
             state.comments.length === 0
               ? h('div', { className: 'mdc-empty' }, '在左侧正文里选中一段文字，点「+ 批注」写意见。')

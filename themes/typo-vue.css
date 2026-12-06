@@ -1,7 +1,8 @@
 /* Typography theme: Vue press-flavoured documentation.
    Original work for dsh-sidebar-md-comments; the visual language follows
    Vue's documentation site (green accents, generous leading, dark code
-   blocks). No third-party CSS is copied. */
+   blocks), with a matching dark variant selected by the host's
+   data-ds-dark-theme flag. No third-party CSS is copied. */
 
 .mdc-scroll:has(> .mdc-inner > .mdc-doc[data-mdc-theme="typo-vue"]) > .mdc-inner {
   max-width: 760px;
@@ -17,6 +18,14 @@
   --tv-line: #eaecef;
   --tv-link: #3eaf7c;
   --tv-code: #282c34;
+  --tv-code-ink: #d5dae4;
+  --tv-inline-bg: #f3f5f7;
+  --tv-inline-ink: #476582;
+  --tv-quote-bg: #f6fbf8;
+  --tv-quote-ink: #4a5a68;
+  --tv-th-bg: #f6fbf8;
+  --tv-row-even: #fafbfc;
+  --tv-sel: #d3f0e2;
   --tv-mono: "Inter", "Segoe UI", ui-monospace, "Cascadia Code", "Consolas", monospace;
   color: var(--tv-ink);
   font-family: "Inter", -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -114,9 +123,9 @@
   font-size: 13px;
   padding: 2px 6px;
   border-radius: 4px;
-  background: #f3f5f7;
+  background: var(--tv-inline-bg);
   border: 0;
-  color: #476582;
+  color: var(--tv-inline-ink);
 }
 
 .mdc-doc[data-mdc-theme="typo-vue"] pre {
@@ -127,7 +136,7 @@
   margin: 18px 0;
   border-radius: 6px;
   background: var(--tv-code);
-  color: #d5dae4;
+  color: var(--tv-code-ink);
   border: 0;
   overflow-x: auto;
 }
@@ -146,8 +155,8 @@
   padding: 12px 18px;
   border-left: 4px solid var(--tv-green);
   border-radius: 0;
-  background: #f6fbf8;
-  color: #4a5a68;
+  background: var(--tv-quote-bg);
+  color: var(--tv-quote-ink);
   font-size: 15px;
 }
 
@@ -168,7 +177,7 @@
 }
 
 .mdc-doc[data-mdc-theme="typo-vue"] thead th {
-  background: #f6fbf8;
+  background: var(--tv-th-bg);
   font-weight: 650;
   color: var(--tv-ink);
   text-align: left;
@@ -187,7 +196,7 @@
 }
 
 .mdc-doc[data-mdc-theme="typo-vue"] tbody tr:nth-child(even) td {
-  background: #fafbfc;
+  background: var(--tv-row-even);
 }
 
 .mdc-doc[data-mdc-theme="typo-vue"] hr {
@@ -206,5 +215,29 @@
 }
 
 .mdc-doc[data-mdc-theme="typo-vue"] ::selection {
-  background: #d3f0e2;
+  background: var(--tv-sel);
+}
+
+/* Dark variant: follows the host's light/dark appearance automatically. */
+body[data-ds-dark-theme] .mdc-doc[data-mdc-theme="typo-vue"],
+body[data-ds-dark-theme] .mdc-doc[data-mdc-theme="typo-vue"] :is([class*="markdown"], [class*="_markdown_"]) {
+  --tv-green: #4ec98b;
+  --tv-green-deep: #3fb27a;
+  --tv-ink: #d7dee7;
+  --tv-soft: #8b98a7;
+  --tv-line: #30363d;
+  --tv-link: #4ec98b;
+  --tv-code: #23272e;
+  --tv-code-ink: #d5dae4;
+  --tv-inline-bg: #262b33;
+  --tv-inline-ink: #c8d2dd;
+  --tv-quote-bg: #1d2522;
+  --tv-quote-ink: #a9b8b2;
+  --tv-th-bg: #1d232a;
+  --tv-row-even: #171b20;
+  --tv-sel: #2f4a3d;
+}
+
+body[data-ds-dark-theme] .mdc-scroll:has(> .mdc-inner > .mdc-doc[data-mdc-theme="typo-vue"]) > .mdc-inner {
+  background: #1b1f24;
 }
