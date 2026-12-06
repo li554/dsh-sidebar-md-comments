@@ -1,0 +1,49 @@
+{
+  "name": "dsh-sidebar-md-comments",
+  "version": "0.1.0",
+  "description": "Annotate Markdown files inside the dsh-better-sidebar preview: select text, leave a numbered comment, send every note to the agent as one message.",
+  "type": "module",
+  "license": "MIT",
+  "author": "li554",
+  "homepage": "https://github.com/li554/dsh-sidebar-md-comments",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/li554/dsh-sidebar-md-comments.git"
+  },
+  "bugs": {
+    "url": "https://github.com/li554/dsh-sidebar-md-comments/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "markdown",
+    "annotation",
+    "comments",
+    "review",
+    "sidebar"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": false
+    }
+  }
+}

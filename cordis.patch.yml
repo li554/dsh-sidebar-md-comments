@@ -1,0 +1,4 @@
+# Host half is a no-op: everything happens in the Web page.
+- insert:
+    - id: sidebar-md-comments
+      name: 'dsh-sidebar-md-comments'
