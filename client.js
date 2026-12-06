@@ -248,11 +248,151 @@ window.__ModuleLoader__ && window.__ModuleLoader__.load({
 .mdc-large { padding: 22px; font-size: 13px; color: #64748b; line-height: 1.9; }
 `
 
+    // Same typography as the comment viewer, applied to the built-in preview
+    // container (better-sidebar's own Markdown surface). Keeping both in one
+    // style element means the plugin can be a single install: when this viewer
+    // takes over the tab it styles .mdc-doc, and when the built-in preview
+    // renders instead it styles that container too.
+    const NATIVE_CSS = `
+/* ---- built-in better-sidebar Markdown preview ---- */
+body [class*="_editorMd"] {
+  --smd-ink: #22262e;
+  --smd-ink-soft: #4a5058;
+  --smd-line: #e6eaf0;
+  --smd-accent: #3b6ef6;
+  color: var(--smd-ink);
+  font-size: 15px;
+  line-height: 1.85;
+  letter-spacing: 0.006em;
+  padding-bottom: 40px;
+}
+body [class*="_editorMd"] > *:first-child { margin-top: 0; }
+body [class*="_editorMd"] h1 {
+  font-size: 27px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 8px 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--smd-line);
+}
+body [class*="_editorMd"] h2 {
+  font-size: 20px;
+  line-height: 1.45;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin: 34px 0 14px;
+  padding-left: 10px;
+  border-left: 3px solid var(--smd-accent);
+}
+body [class*="_editorMd"] h3 {
+  font-size: 16.5px;
+  line-height: 1.5;
+  font-weight: 650;
+  margin: 26px 0 10px;
+}
+body [class*="_editorMd"] h4,
+body [class*="_editorMd"] h5,
+body [class*="_editorMd"] h6 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 20px 0 8px;
+  color: var(--smd-ink-soft);
+}
+body [class*="_editorMd"] p { margin: 12px 0; }
+body [class*="_editorMd"] ul,
+body [class*="_editorMd"] ol { margin: 12px 0; padding-left: 24px; }
+body [class*="_editorMd"] li { margin: 5px 0; }
+body [class*="_editorMd"] li::marker { color: var(--smd-accent); }
+body [class*="_editorMd"] a {
+  color: var(--smd-accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--smd-accent) 35%, transparent);
+}
+body [class*="_editorMd"] a:hover { border-bottom-color: var(--smd-accent); }
+body [class*="_editorMd"] strong { font-weight: 650; }
+body [class*="_editorMd"] code {
+  font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+  font-size: 12.8px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #eef2f8;
+  color: #1d4ed8;
+  border: 1px solid #e2e8f2;
+}
+body [class*="_editorMd"] pre {
+  font-size: 12.6px;
+  line-height: 1.68;
+  padding: 16px 18px;
+  margin: 16px 0;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #e5edf8;
+  overflow-x: auto;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 18%);
+}
+body [class*="_editorMd"] pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+body [class*="_editorMd"] blockquote {
+  margin: 18px 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--smd-accent);
+  border-radius: 0 10px 10px 0;
+  background: #f4f8ff;
+  color: #3f4a5c;
+}
+body [class*="_editorMd"] blockquote p { margin: 4px 0; }
+body [class*="_editorMd"] table {
+  width: 100%;
+  margin: 18px 0;
+  font-size: 13.5px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--smd-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+body [class*="_editorMd"] thead th {
+  background: #f6f9fd;
+  font-weight: 650;
+  color: #2b3444;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--smd-line);
+}
+body [class*="_editorMd"] tbody td {
+  padding: 9px 14px;
+  border-bottom: 1px solid #eef1f6;
+  vertical-align: top;
+}
+body [class*="_editorMd"] tbody tr:last-child td { border-bottom: 0; }
+body [class*="_editorMd"] tbody tr:nth-child(even) td { background: #fafbfe; }
+body [class*="_editorMd"] hr {
+  border: 0;
+  height: 1px;
+  margin: 30px 0;
+  background: linear-gradient(90deg, var(--smd-line), transparent);
+}
+body [class*="_editorMd"] img {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--smd-line);
+  margin: 10px 0;
+}
+body [class*="_editorMd"] video { max-width: 100%; border-radius: 10px; }
+body [class*="_editorMd"] ::selection { background: #d6e4ff; }
+`
+
     function ensureStyle() {
       if (document.querySelector('style[' + STYLE_ATTR + ']')) return
       const el = document.createElement('style')
       el.setAttribute(STYLE_ATTR, '')
-      el.textContent = CSS
+      el.textContent = CSS + NATIVE_CSS
       document.head.appendChild(el)
     }
 

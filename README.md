@@ -71,6 +71,21 @@ dsh plugin --profile desktop add file:./.local-plugins/dsh-sidebar-md-comments
 整体意见：请把第二节改写成三个步骤。
 ```
 
+## 内置排版美化
+
+0.2.0 起，同一个插件同时负责排版。批注查看器（`.mdc-doc`）与 better-sidebar 原生 Markdown 预览容器（`body [class*="_editorMd"]`）都套用同一套版式：
+
+- 正文 15px / 行高 1.85，H1 27px 带下边框，H2 左侧 3px 蓝线
+- 行内代码 12.8px 蓝字浅底，代码块 12.6px 深底圆角
+- 表格 13.5px，1px 边框、表头浅蓝、偶数行斑马纹
+- 引用块浅蓝底 + 左侧蓝线 + 圆角
+
+因此不再需要单独安装 `dsh-sidebar-md-style`。如果之前装过，可以卸载：
+
+```bash
+dsh plugin --profile desktop remove dsh-sidebar-md-style
+```
+
 ## 实现要点
 
 | 关注点 | 做法 |
